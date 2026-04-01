@@ -1,20 +1,32 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar, StyleSheet } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFonts } from 'expo-font';
+import { colors, fontType } from './assets/theme';
+
+import Header from './src/components/header';
+import CategoryList from './src/components/categorylist';
+import WorkoutList from './src/components/workoutlist';
 
 export default function App() {
+  const [loaded] = useFonts(fontType);
+
+  if (!loaded) return null;
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.container}>
+      <StatusBar backgroundColor={colors.white()} barStyle="dark-content" />
+
+      <Header />
+      <CategoryList />
+      <WorkoutList />
+
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: colors.white(),
   },
 });
