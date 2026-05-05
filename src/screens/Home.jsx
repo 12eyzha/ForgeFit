@@ -11,7 +11,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
 import { colors, fontType } from "../../assets/theme";
 
-import Header from "../components/header";
+import Header from "../components/Header";
 import ListBlog from "../components/ListBlog";
 import { CategoryList } from "../data/categories";
 
