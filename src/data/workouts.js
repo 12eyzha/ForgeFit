@@ -23,12 +23,6 @@ export const WorkoutList = [
     createdAt: '15 min',
     totalComments: 5,
   },
-  {
-    id: 4,
-    title: 'Mobility Flow',
-    category: 'Mobility',
-    image: 'https://images.unsplash.com/photo-1518611012118-f9b1b1b1b1b1',
-    createdAt: '10 min',
-    totalComments: 3,
-  },
+  
+  
 ];
