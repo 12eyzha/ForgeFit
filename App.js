@@ -10,11 +10,14 @@ export default function App() {
     ...Ionicons.font,
   });
 
+  // tunggu font icon selesai dimuat
   if (!loaded) return null;
 
   return (
     <SafeAreaProvider>
       <NavigationContainer>
+        {/* Router akan langsung membuka Login
+            karena initialRouteName="Login" */}
         <Router />
       </NavigationContainer>
     </SafeAreaProvider>

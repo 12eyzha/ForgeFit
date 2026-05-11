@@ -8,6 +8,10 @@ import Discover from "../screens/Discover";
 import Profile from "../screens/Profile";
 import BlogDetail from "../screens/BlogDetail";
 
+// AUTH SCREENS
+import Login from "../screens/Login";
+import Register from "../screens/Register";
+
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
@@ -27,7 +31,13 @@ function MainApp() {
             iconName = "person";
           }
 
-          return <Ionicons name={iconName} size={size} color={color} />;
+          return (
+            <Ionicons
+              name={iconName}
+              size={size}
+              color={color}
+            />
+          );
         },
       })}
     >
@@ -40,16 +50,21 @@ function MainApp() {
 
 export default function Router() {
   return (
-    <Stack.Navigator>
-      <Stack.Screen
-        name="MainApp"
-        component={MainApp}
-        options={{ headerShown: false }}
-      />
+    <Stack.Navigator
+      initialRouteName="Login"
+      screenOptions={{ headerShown: false }}
+    >
+      {/* AUTH */}
+      <Stack.Screen name="Login" component={Login} />
+      <Stack.Screen name="Register" component={Register} />
+
+      {/* MAIN APP */}
+      <Stack.Screen name="MainApp" component={MainApp} />
+
+      {/* DETAIL */}
       <Stack.Screen
         name="BlogDetail"
         component={BlogDetail}
-        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   );
