@@ -2,7 +2,7 @@ import { View, FlatList } from "react-native";
 import React, { useState } from "react";
 import ItemHorizontal from "./ItemHorizontal";
 
-export default function ListHorizontal({ data }) {
+export default function ListHorizontal({ data = [] }) {
   const [bookmark, setBookmark] = useState([]);
 
   const toggleBookmark = (id) => {
@@ -16,13 +16,13 @@ export default function ListHorizontal({ data }) {
   return (
     <FlatList
       data={data}
-      keyExtractor={(item) => item.id.toString()}
+      keyExtractor={(item, index) => index.toString()}
       horizontal
-      renderItem={({ item }) => (
+      renderItem={({ item, index }) => (
         <ItemHorizontal
           item={item}
-          isBookmarked={bookmark.includes(item.id)}
-          onPress={() => toggleBookmark(item.id)}
+          isBookmarked={bookmark.includes(index)}
+          onPress={() => toggleBookmark(index)}
         />
       )}
       ItemSeparatorComponent={() => <View style={{ width: 10 }} />}

@@ -7,7 +7,7 @@ import Home from "../screens/Home";
 import Discover from "../screens/Discover";
 import Profile from "../screens/Profile";
 import BlogDetail from "../screens/BlogDetail";
-
+import AddWorkout from "../screens/AddWorkout";
 // AUTH SCREENS
 import Login from "../screens/Login";
 import Register from "../screens/Register";
@@ -65,6 +65,10 @@ export default function Router() {
       <Stack.Screen
         name="BlogDetail"
         component={BlogDetail}
+      />
+        <Stack.Screen
+        name="AddWorkout"
+         component={AddWorkout}
       />
     </Stack.Navigator>
   );

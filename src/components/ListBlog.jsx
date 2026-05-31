@@ -1,11 +1,18 @@
-import { ScrollView, View } from "react-native";
+import { ScrollView, View, Text } from "react-native";
 import ListHorizontal from "./ListHorizontal";
 import ItemSmall from "./ItemSmall";
-import { WorkoutList } from "../data/workouts";
 
-export default function ListBlog({ styles }) {
-  const horizontal = WorkoutList.slice(0, 2);
-  const vertical = WorkoutList.slice(2);
+export default function ListBlog({ styles, data = [] }) {
+  const horizontal = data.slice(0, 2);
+  const vertical = data.slice(2);
+
+  if (data.length === 0) {
+    return (
+      <View style={{ padding: 20 }}>
+        <Text>Loading workout...</Text>
+      </View>
+    );
+  }
 
   return (
     <ScrollView>
@@ -13,8 +20,11 @@ export default function ListBlog({ styles }) {
         <ListHorizontal data={horizontal} />
 
         <View style={styles.listCard}>
-          {vertical.map((item) => (
-            <ItemSmall key={item.id} item={item} />
+          {vertical.map((item, index) => (
+            <ItemSmall
+              key={index.toString()}
+              item={item}
+            />
           ))}
         </View>
       </View>

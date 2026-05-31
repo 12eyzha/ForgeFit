@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   StyleSheet,
   Text,
@@ -14,9 +14,21 @@ import { colors, fontType } from "../../assets/theme";
 import Header from "../components/Header";
 import ListBlog from "../components/ListBlog";
 import { CategoryList } from "../data/categories";
+import { getWorkouts } from "../api/workoutApi";
 
 export default function Home() {
   const [loaded] = useFonts(fontType);
+  const [workouts, setWorkouts] = useState([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await getWorkouts();
+      setWorkouts(data);
+      console.log("Workout dari API:", data);
+    };
+
+    fetchData();
+  }, []);
 
   if (!loaded) return null;
 
@@ -32,7 +44,18 @@ export default function Home() {
       </View>
 
       {/* LIST WORKOUT */}
-      <ListBlog styles={styles} />
+      <ListBlog
+    styles={styles}
+   data={workouts}
+    />
+      {/* DEBUG */}
+      <Text
+        style={{
+          textAlign: "center",
+          marginVertical: 10,
+        }}
+      >
+      </Text>
     </SafeAreaView>
   );
 }

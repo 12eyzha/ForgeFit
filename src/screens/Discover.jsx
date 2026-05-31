@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -7,23 +7,30 @@ import {
   FlatList,
 } from "react-native";
 import { colors } from "../../assets/theme";
-import { WorkoutList } from "../data/workouts";
 import ItemSmall from "../components/ItemSmall";
+import { getWorkouts } from "../api/workoutApi";
 
 export default function Discover() {
   const [search, setSearch] = useState("");
+  const [workouts, setWorkouts] = useState([]);
 
-  // 🔍 filter workout berdasarkan search
-  const filteredData = WorkoutList.filter((item) =>
-    item.title.toLowerCase().includes(search.toLowerCase())
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await getWorkouts();
+      setWorkouts(data);
+    };
+
+    fetchData();
+  }, []);
+
+  const filteredData = workouts.filter((item) =>
+    item.title?.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <View style={styles.container}>
-      {/* 🔥 HEADER */}
       <Text style={styles.title}>Discover 🔍</Text>
 
-      {/* 🔍 SEARCH BAR */}
       <TextInput
         placeholder="Cari workout..."
         value={search}
@@ -31,11 +38,12 @@ export default function Discover() {
         style={styles.search}
       />
 
-      {/* 📋 LIST WORKOUT */}
       <FlatList
         data={filteredData}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => <ItemSmall item={item} />}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => (
+          <ItemSmall item={item} />
+        )}
         showsVerticalScrollIndicator={false}
       />
     </View>
