@@ -1,12 +1,17 @@
-import axios from "axios";
-
-const BASE_URL =
-  "https://6a1c0f638858a003817b7f59.mockapi.io";
+import { supabase } from "./supabase";
 
 export const getWorkouts = async () => {
   try {
-    const response = await axios.get(`${BASE_URL}/Workouts`);
-    return response.data;
+    const { data, error } = await supabase
+      .from("workouts")
+      .select("*");
+
+    if (error) {
+      console.log("GET Error:", error);
+      return [];
+    }
+
+    return data;
   } catch (error) {
     console.log("GET Error:", error);
     return [];
@@ -15,12 +20,17 @@ export const getWorkouts = async () => {
 
 export const createWorkout = async (workout) => {
   try {
-    const response = await axios.post(
-      `${BASE_URL}/Workouts`,
-      workout
-    );
+    const { data, error } = await supabase
+      .from("workouts")
+      .insert([workout])
+      .select();
 
-    return response.data;
+    if (error) {
+      console.log("POST Error:", error);
+      return null;
+    }
+
+    return data[0];
   } catch (error) {
     console.log("POST Error:", error);
     return null;
